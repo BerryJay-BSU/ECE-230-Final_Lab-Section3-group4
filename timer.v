@@ -10,7 +10,7 @@ module timer(
 
     wire [5:0] decrement;
     wire [5:0] count;
-    wire [5:0] pause;
+    wire [5:0] hold;
     wire [5:0] next;
     wire s0;
 
@@ -23,8 +23,7 @@ module timer(
     assign decrement[5] = state[5] ^ (~state[4] & ~state[3] & ~state[2] & ~state[1] & ~state[0]);
 
     // Detects when timer is 0.
-    assign s0 = ~(state[5] | state[4] | state[3]
-                    | state[2] | state[1] | state[0]);
+    assign s0 = ~(state[5] | state[4] | state[3] | state[2] | state[1] | state[0]);
 
     // Keep the timer at zero instead of wrapping.
     mux zero_guard (
@@ -39,12 +38,12 @@ module timer(
         .A(state),
         .B(count),
         .sel(en),
-        .Y(pause)
+        .Y(hold)
     );
 
-    // Load has priority over run and pause.
+    // Load has priority over run and hold.
     mux load_mux (
-        .A(pause),
+        .A(hold),
         .B(load_value),
         .sel(load),
         .Y(next)

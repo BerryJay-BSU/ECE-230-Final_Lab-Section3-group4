@@ -7,7 +7,7 @@ module mux(
 );
 
 always @(*) begin
-    // Combinational logic, output changes when the inputs change.
+    // Output changes when the inputs change.
      Y = (sel == 1'b0 ? A : B);
 end
 
